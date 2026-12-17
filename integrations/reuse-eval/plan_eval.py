@@ -440,6 +440,41 @@ def run_trial(task: str, arm: str, out: Path) -> dict:
     return rec
 
 
+CLOSED_BOOK = (
+    "A user filed this request against {name}:\n\n{request}\n"
+    "You have no checkout of the code and must not search the web. From what you already know of "
+    "{name}, write an implementation plan: every file that has to change or be created, with "
+    "repository-relative paths, and what changes in each. Reply with the plan only."
+)
+
+
+def cmd_closedbook(args: argparse.Namespace) -> None:
+    """Contamination probe: the task with no code. A model that remembers the upstream change
+    scores near 1.0 here; one that doesn't can only guess the framework's usual files."""
+    out = RESULTS / "closedbook" / re.sub(r"\W+", "-", MODEL).strip("-")
+    for task in args.tasks:
+        t = TASKS[task]
+        for i in range(1, args.n + 1):
+            rec_file = out / task / f"{i}.json"
+            if rec_file.exists():
+                continue
+            with tempfile.TemporaryDirectory() as tmp:
+                res, took = agy(CLOSED_BOOK.format(name=REPOS[t["repo"]]["name"], request=t["request"]),
+                                Path(tmp))
+            plan = res.get("response") or ""
+            scores = grade(plan, t["parts"])
+            rec = {"task": task, "model": MODEL, "status": res.get("status"),
+                   "score": sum(scores.values()) / len(scores), "parts": scores, "plan": plan,
+                   "usage": res.get("usage"), "seconds": round(took, 1)}
+            rec_file.parent.mkdir(parents=True, exist_ok=True)
+            rec_file.write_text(json.dumps(rec, indent=1))
+            print(f"{task:<14} #{i}  closed-book score {rec['score']:.2f}  {rec['status']}  "
+                  f"hits: {[k for k, v in scores.items() if v]}", flush=True)
+            if rec["status"] != "SUCCESS":
+                rec_file.unlink()
+                sys.exit("stopped on a failed call")
+
+
 def latest_run() -> Path | None:
     runs = sorted(p for p in RESULTS.glob("20*") if p.is_dir())
     return runs[-1] if runs else None
@@ -523,11 +558,14 @@ def main() -> None:
     t.add_argument("--arms", nargs="+", default=list(ARMS), choices=ARMS)
     t.add_argument("--run", help="continue this run: fill in missing or invalid attempts")
     t.add_argument("--stop-on-error", action="store_true", default=True)
+    c = sub.add_parser("closedbook", help="contamination probe: each task with no checkout")
+    c.add_argument("-n", type=int, default=2)
+    c.add_argument("--tasks", nargs="+", default=list(TASKS))
     s = sub.add_parser("summary")
     s.add_argument("--run")
     s.add_argument("--parts", action="store_true", help="per-part hit counts")
     args = ap.parse_args()
-    {"bundle": cmd_bundle, "trials": cmd_trials, "summary": cmd_summary}[args.cmd](args)
+    {"bundle": cmd_bundle, "trials": cmd_trials, "summary": cmd_summary, "closedbook": cmd_closedbook}[args.cmd](args)
 
 
 if __name__ == "__main__":
