@@ -16,12 +16,14 @@ repeating to be cited.
 | 4 | `apache/airflow`, metrics clients | catalogify 0.10.1 | Claude Code, Sonnet 5.5 | 9 | 962,725 | 2 min 38 s | 0 |
 | 5 | `apache/airflow`, Execution API + Task SDK runtime | catalogify 0.10.1 | Claude Code, Haiku 5.5 | 17 | 3,369,260 | 6 min 58 s | 0 |
 | 7 | `mitmproxy/mitmproxy`, options + proxy core | catalogify 0.11.0 | Claude Code, Haiku 5.5 | 14 | 3,524,660 | 6 min 4 s | 0 |
+| 8 | Redmine (`app/`, `lib/redmine/`, `config/`, `db/migrate/`) | catalogify 0.10.1 (skill from main) | Antigravity CLI, Gemini 4 Hydrogen | 23 | 2,457,510 | 4 min 57 s | 0 |
+| 8 | OpenMRS core (`api/`, `web/`) | catalogify 0.10.1 (skill from main) | Antigravity CLI, Gemini 4 Hydrogen | 26 | 2,451,221 | 4 min 28 s | 0 |
 
 Findings are `catalogify verify` results on the finished bundle. Run 0 predates
 `verify` and was judged retrospectively. Runs 1 and 2 are the same repository
 and commit, regenerated under a later version.
 
-Detail sections: run 1 in §1–§8, run 2 in §9, run 3 in §11, run 0 in §12, run 4 in §13, run 5 in §13a, run 6 in §13b, run 7 in §13c.
+Detail sections: run 1 in §1–§8, run 2 in §9, run 3 in §11, run 0 in §12, run 4 in §13, run 5 in §13a, run 6 in §13b, run 7 in §13c, run 8 in §13e.
 
 ---
 
