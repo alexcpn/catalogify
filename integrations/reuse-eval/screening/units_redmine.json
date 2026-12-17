@@ -1,0 +1,310 @@
+{
+ "repo": "redmine",
+ "docs_chars": 8367,
+ "units": [
+  {
+   "repo": "redmine",
+   "key": "44425",
+   "subject": "Add a rake task that installs Mermaid.js (#44425).",
+   "date": "2026-10-04",
+   "base": "b3bf1b2bc7089bdf2d33dcf7e62741a824bdfabb",
+   "head": "900a6b9556c724886b478d46f58fce6a5dfdd2e7",
+   "commits": 14,
+   "src": 51,
+   "subsys": 6,
+   "hidden": 44,
+   "unmentioned": 48,
+   "hidden_files": [
+    "app/views/help/wiki_syntax/common_mark/en/wiki_syntax_common_mark.html.erb",
+    "app/views/help/wiki_syntax/common_mark/en/wiki_syntax_detailed_common_mark.html.erb",
+    "app/views/help/wiki_syntax/common_mark/ja/wiki_syntax_common_mark.html.erb",
+    "app/views/help/wiki_syntax/common_mark/ja/wiki_syntax_detailed_common_mark.html.erb",
+    "app/views/help/wiki_syntax/common_mark/ta-in/wiki_syntax_common_mark.html.erb",
+    "app/views/help/wiki_syntax/common_mark/ta-in/wiki_syntax_detailed_common_mark.html.erb",
+    "app/views/help/wiki_syntax/textile/bg/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/bg/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ca/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ca/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/cs/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/cs/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/de/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/de/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/en/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/en/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/es-pa/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/es-pa/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/es/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/es/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/fr/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/fr/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/gl/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/gl/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ja/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ja/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ko/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ko/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/lt/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/lt/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/nl/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/nl/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/pt-br/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/pt-br/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ru/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ru/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ta-in/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/ta-in/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/uk/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/uk/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/zh-tw/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/zh-tw/wiki_syntax_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/zh/wiki_syntax_detailed_textile.html.erb",
+    "app/views/help/wiki_syntax/textile/zh/wiki_syntax_textile.html.erb"
+   ],
+   "subsystems": [
+    "app/controllers",
+    "app/helpers",
+    "app/javascript",
+    "app/views",
+    "lib/redmine",
+    "lib/redmine/wiki_formatting"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "44739",
+   "subject": "Remove the jQuery UI datepicker in favor of the native date input (#44739).",
+   "date": "2026-12-10",
+   "base": "47fea98be59ffc09c6edca7d6e92399929ddf71a",
+   "head": "5fc5a01812e7df060a81a14af0491190e0f52eb2",
+   "commits": 15,
+   "src": 50,
+   "subsys": 6,
+   "hidden": 15,
+   "unmentioned": 31,
+   "hidden_files": [
+    "app/controllers/application_controller.rb",
+    "app/helpers/application_helper.rb",
+    "app/helpers/gantt_helper.rb",
+    "app/helpers/projects_helper.rb",
+    "app/javascript/controllers/autocomplete_controller.js",
+    "app/javascript/controllers/sortable_controller.js",
+    "app/javascript/controllers/tooltip_controller.js",
+    "app/views/issues/_attributes.html.erb",
+    "app/views/issues/bulk_edit.html.erb",
+    "app/views/issues/destroy.html.erb",
+    "app/views/layouts/base.html.erb",
+    "app/views/queries/_filters.html.erb",
+    "app/views/repositories/_related_issues.html.erb",
+    "app/views/repositories/add_related_issue.js.erb",
+    "lib/redmine/field_format.rb"
+   ],
+   "subsystems": [
+    "app/assets",
+    "app/controllers",
+    "app/helpers",
+    "app/javascript",
+    "app/views",
+    "lib/redmine"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "12197",
+   "subject": "Store user avatars as attachments and serve square thumbnails (#12197).",
+   "date": "2026-10-20",
+   "base": "bf6dc70972bdb955e8138371a1d8a4118bf56037",
+   "head": "23747a2e82f6c23031d2b4d06aa6602072312ae3",
+   "commits": 6,
+   "src": 12,
+   "subsys": 7,
+   "hidden": 7,
+   "unmentioned": 8,
+   "hidden_files": [
+    "app/controllers/avatars_controller.rb",
+    "app/helpers/avatars_helper.rb",
+    "app/views/my/account.html.erb",
+    "app/views/settings/_display.html.erb",
+    "app/views/users/edit.html.erb",
+    "config/routes.rb",
+    "db/migrate/20261020084609_add_avatar_id_to_users.rb"
+   ],
+   "subsystems": [
+    "app/controllers",
+    "app/helpers",
+    "app/models",
+    "app/views",
+    "config",
+    "db/migrate",
+    "lib/redmine"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "43484",
+   "subject": "Improve Redmine::MockFile to better mimic File behavior (#43484).",
+   "date": "2026-08-20",
+   "base": "1049d3990ee5ae53d721e4f98e8abdd344f01f95",
+   "head": "f92786ec66de3fe582ad404e91a0b9c865d2cbe3",
+   "commits": 6,
+   "src": 11,
+   "subsys": 7,
+   "hidden": 4,
+   "unmentioned": 8,
+   "hidden_files": [
+    "app/controllers/attachments_controller.rb",
+    "app/helpers/icons_helper.rb",
+    "app/views/issues/_edit.html.erb",
+    "lib/redmine/mime_type.rb"
+   ],
+   "subsystems": [
+    "app/assets",
+    "app/controllers",
+    "app/helpers",
+    "app/models",
+    "app/views",
+    "lib/plugins/acts_as_attachable",
+    "lib/redmine"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "44581",
+   "subject": "Make project members page available to all users who can see the Members box on the overview page (#44581).",
+   "date": "2026-10-12",
+   "base": "c402ff1fa1f89050b0dc0a30982aea85a73a4eae",
+   "head": "2976df8752b297a3e59edf9d646e1f67cfe2362d",
+   "commits": 2,
+   "src": 9,
+   "subsys": 4,
+   "hidden": 4,
+   "unmentioned": 5,
+   "hidden_files": [
+    "app/controllers/members_controller.rb",
+    "app/views/projects/_members_box.html.erb",
+    "app/views/projects/settings/_members.html.erb",
+    "config/routes.rb"
+   ],
+   "subsystems": [
+    "app/controllers",
+    "app/helpers",
+    "app/views",
+    "config"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "43209",
+   "subject": "Only allow the use of repository addapters if scm_TYPE_path_regexp is set in configuration.yml (#43209).",
+   "date": "2026-07-27",
+   "base": "1496a3bac46f8c148d28d1f35371d51fb81f500c",
+   "head": "c402ff1fa1f89050b0dc0a30982aea85a73a4eae",
+   "commits": 6,
+   "src": 8,
+   "subsys": 4,
+   "hidden": 3,
+   "unmentioned": 4,
+   "hidden_files": [
+    "app/views/settings/_repositories.html.erb",
+    "lib/redmine/info.rb",
+    "lib/redmine/preparation.rb"
+   ],
+   "subsystems": [
+    "app/controllers",
+    "app/models",
+    "app/views",
+    "lib/redmine"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "44424",
+   "subject": "Add \"Export issues\" permission (#44424).",
+   "date": "2026-09-15",
+   "base": "b08f2c0756a7b57687395d18cee86dfb1afccdb7",
+   "head": "f866cef49d6c74e06477089323ff7428847641cc",
+   "commits": 4,
+   "src": 14,
+   "subsys": 5,
+   "hidden": 2,
+   "unmentioned": 6,
+   "hidden_files": [
+    "db/migrate/20260906000000_add_export_issues_and_export_time_entries_permissions.rb",
+    "lib/redmine/preparation.rb"
+   ],
+   "subsystems": [
+    "app/controllers",
+    "app/views",
+    "db/migrate",
+    "lib/redmine",
+    "lib/redmine/default_data"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "43355",
+   "subject": "Add pagination to the project members management list (#43355).",
+   "date": "2026-09-12",
+   "base": "0a23179e690c9d8d35d235745ac35bd4b3761166",
+   "head": "e8515b4d2c871e2c0360cb346d530f28e285378a",
+   "commits": 5,
+   "src": 10,
+   "subsys": 3,
+   "hidden": 2,
+   "unmentioned": 5,
+   "hidden_files": [
+    "app/helpers/groups_helper.rb",
+    "app/helpers/members_helper.rb"
+   ],
+   "subsystems": [
+    "app/controllers",
+    "app/helpers",
+    "app/views"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "1459",
+   "subject": "Allow non-working dates such as holidays to be registered (#1459).",
+   "date": "2026-10-13",
+   "base": "2976df8752b297a3e59edf9d646e1f67cfe2362d",
+   "head": "a5e9f06b53f76ec20f42fe63d61357b62e6cc48d",
+   "commits": 7,
+   "src": 22,
+   "subsys": 8,
+   "hidden": 0,
+   "unmentioned": 17,
+   "hidden_files": [],
+   "subsystems": [
+    "app/controllers",
+    "app/helpers",
+    "app/models",
+    "app/views",
+    "config",
+    "db/migrate",
+    "lib/redmine/helpers",
+    "lib/redmine/utils"
+   ]
+  },
+  {
+   "repo": "redmine",
+   "key": "44337",
+   "subject": "Add an administration page listing all webhooks (#44337).",
+   "date": "2026-09-14",
+   "base": "8b5d691bbe854a6775b4e622f44f2e28889055a3",
+   "head": "b08f2c0756a7b57687395d18cee86dfb1afccdb7",
+   "commits": 10,
+   "src": 11,
+   "subsys": 5,
+   "hidden": 0,
+   "unmentioned": 4,
+   "hidden_files": [],
+   "subsystems": [
+    "app/controllers",
+    "app/models",
+    "app/views",
+    "config",
+    "lib/redmine"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "repo": "openmrs-core",
+ "docs_chars": 73218,
+ "units": [
+  {
+   "repo": "openmrs-core",
+   "key": "6831",
+   "subject": "Refine how UserService saves users, roles and user properties (#6831)",
+   "date": "2026-11-13",
+   "base": "aa2b9a850bc9918afbea195c409da98f7f5c00de",
+   "head": "e0a21f5870733ec801a50e96f5aae4307a57fe97",
+   "commits": 1,
+   "src": 23,
+   "subsys": 4,
+   "hidden": 10,
+   "unmentioned": 12,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/api/cache/RolePrivilegeCache.java",
+    "api/src/main/java/org/openmrs/api/cache/RolePrivileges.java",
+    "api/src/main/java/org/openmrs/api/context/UserContext.java",
+    "api/src/main/java/org/openmrs/api/db/ContextDAO.java",
+    "api/src/main/java/org/openmrs/api/db/StoredRole.java",
+    "api/src/main/java/org/openmrs/api/db/UserDAO.java",
+    "api/src/main/java/org/openmrs/api/impl/EncounterServiceImpl.java",
+    "api/src/main/java/org/openmrs/api/impl/RoleAssignments.java",
+    "api/src/main/java/org/openmrs/api/impl/UserServiceImpl.java",
+    "api/src/main/java/org/openmrs/validator/RoleValidator.java"
+   ],
+   "subsystems": [
+    "api:api",
+    "api:java",
+    "api:security",
+    "api:validator"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "6825",
+   "subject": "Add a user security state store and move login lockout into it (#6825)",
+   "date": "2026-11-20",
+   "base": "d30ecfef1897a67ccc074ae698522bb8de27b0ef",
+   "head": "727557e860664e5e05e7fa26d3855de3d83e298e",
+   "commits": 1,
+   "src": 14,
+   "subsys": 6,
+   "hidden": 9,
+   "unmentioned": 9,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/UserSecurityState.java",
+    "api/src/main/java/org/openmrs/api/UserService.java",
+    "api/src/main/java/org/openmrs/api/db/UserDAO.java",
+    "api/src/main/java/org/openmrs/api/db/UserSecurityStateDAO.java",
+    "api/src/main/java/org/openmrs/api/impl/UserServiceImpl.java",
+    "api/src/main/java/org/openmrs/util/OpenmrsConstants.java",
+    "api/src/main/java/org/openmrs/validator/UserSecurityStateValidator.java",
+    "api/src/main/resources/applicationContext-service.xml",
+    "api/src/main/resources/org/openmrs/liquibase/updates/liquibase-update-to-latest-3.0.x.xml"
+   ],
+   "subsystems": [
+    "api:api",
+    "api:java",
+    "api:liquibase",
+    "api:resources",
+    "api:util",
+    "api:validator"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6707",
+   "subject": "TRUNK-6707: Implement full caching for Global Properties (#6598)",
+   "date": "2026-10-01",
+   "base": "85e659a15196460bf5c88d0e7e66a60c8effd15b",
+   "head": "07e8ea06f244de96907581535d4eff8dadbd0004",
+   "commits": 1,
+   "src": 12,
+   "subsys": 4,
+   "hidden": 6,
+   "unmentioned": 8,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/api/db/AdministrationDAO.java",
+    "api/src/main/java/org/openmrs/api/impl/AdministrationServiceImpl.java",
+    "api/src/main/java/org/openmrs/util/ConfigUtil.java",
+    "api/src/main/resources/applicationContext-service.xml",
+    "api/src/main/resources/infinispan-api-local.xml",
+    "api/src/main/resources/infinispan-api.xml"
+   ],
+   "subsystems": [
+    "api:api",
+    "api:resources",
+    "api:util",
+    "web:web"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6802",
+   "subject": "TRUNK-6802 Extend hasPermission to support custom rules provided from modules (#6668)",
+   "date": "2026-10-13",
+   "base": "0340ada6bd4209e38630ebe7978041e0b514f85c",
+   "head": "cb6cda4236b21a84cc4e1765a0dbaa58fdbe2565",
+   "commits": 1,
+   "src": 40,
+   "subsys": 5,
+   "hidden": 5,
+   "unmentioned": 13,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/api/impl/ConceptServiceImpl.java",
+    "api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java",
+    "api/src/main/java/org/openmrs/api/impl/PersonServiceImpl.java",
+    "api/src/main/java/org/openmrs/api/impl/ProgramWorkflowServiceImpl.java",
+    "api/src/main/java/org/openmrs/api/impl/UserServiceImpl.java"
+   ],
+   "subsystems": [
+    "api:api",
+    "api:hl7",
+    "api:notification",
+    "api:scheduler",
+    "api:security"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6859",
+   "subject": "TRUNK-6859: Make domain object collection setters update Hibernate-managed collections in place (#6763)",
+   "date": "2026-10-30",
+   "base": "e54f659a8db16b4be0cca47bab15c1d946250a67",
+   "head": "b8749f254cd41550b76e4c65d6bb24d0638dd788",
+   "commits": 1,
+   "src": 36,
+   "subsys": 4,
+   "hidden": 5,
+   "unmentioned": 5,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/api/impl/ConceptServiceImpl.java",
+    "api/src/main/java/org/openmrs/api/impl/FormServiceImpl.java",
+    "api/src/main/java/org/openmrs/util/CollectionUtil.java",
+    "api/src/main/resources/org/openmrs/api/db/hibernate/OrderSet.hbm.xml",
+    "api/src/main/resources/org/openmrs/api/db/hibernate/ProgramWorkflow.hbm.xml"
+   ],
+   "subsystems": [
+    "api:api",
+    "api:java",
+    "api:notification",
+    "api:util"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6799",
+   "subject": "TRUNK-6799 Introduce Spring Security with support for legacy authentication context (#6544)",
+   "date": "2026-10-08",
+   "base": "c49ffef46502997fc509801293c6a8626afd78d6",
+   "head": "a69b14a84bf925ff7cdf34e93ca1ffb4f257265f",
+   "commits": 1,
+   "src": 57,
+   "subsys": 11,
+   "hidden": 4,
+   "unmentioned": 23,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/api/context/UserContext.java",
+    "api/src/main/java/org/openmrs/api/impl/UserServiceImpl.java",
+    "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "web/src/main/java/org/openmrs/web/filter/initialization/TestInstallUtil.java"
+   ],
+   "subsystems": [
+    "api:annotation",
+    "api:aop",
+    "api:api",
+    "api:hl7",
+    "api:java",
+    "api:notification",
+    "api:scheduler",
+    "api:security",
+    "api:util",
+    "web:web",
+    "webapp:webapp"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6662",
+   "subject": "TRUNK-6662: Get unchanged password hashing working using Spring's interfaces (#6219)",
+   "date": "2026-08-25",
+   "base": "c3780dc6e3bf21e9674469c0b7607e0f5038f8e5",
+   "head": "ac1bd8778fc13247eb712a6cd7a949461cccdb6b",
+   "commits": 1,
+   "src": 9,
+   "subsys": 5,
+   "hidden": 3,
+   "unmentioned": 6,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/api/UserService.java",
+    "api/src/main/java/org/openmrs/api/db/LoginCredential.java",
+    "api/src/main/resources/applicationContext-service.xml"
+   ],
+   "subsystems": [
+    "api:api",
+    "api:resources",
+    "api:spring",
+    "api:util",
+    "web:web"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "6645",
+   "subject": "Restore lazy loading for associations converted from hbm mappings (#6645)",
+   "date": "2026-10-02",
+   "base": "2c9b2ee0dd005f64fa543ca8228c51f57cb319c7",
+   "head": "015b9c67043f0585d0ed6a99b46793fc46fa03a2",
+   "commits": 1,
+   "src": 30,
+   "subsys": 3,
+   "hidden": 1,
+   "unmentioned": 2,
+   "hidden_files": [
+    "api/src/main/java/org/openmrs/attribute/BaseAttribute.java"
+   ],
+   "subsystems": [
+    "api:attribute",
+    "api:java",
+    "api:person"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6823",
+   "subject": "TRUNK-6823: Deny with APIAuthenticationException again, as an AuthorizationDeniedException (#6674)",
+   "date": "2026-10-13",
+   "base": "0e0255b872f08dabafe9414d623820272cd475be",
+   "head": "5eb8cba2e30befeaec8ab7892dff14ac7dcc9d87",
+   "commits": 1,
+   "src": 10,
+   "subsys": 6,
+   "hidden": 0,
+   "unmentioned": 2,
+   "hidden_files": [],
+   "subsystems": [
+    "api:aop",
+    "api:api",
+    "api:notification",
+    "api:security",
+    "api:util",
+    "web:web"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6733",
+   "subject": "TRUNK-6733: Use java-uuid-generator for entity UUIDs instead of UUID.randomUUID() (#6391)",
+   "date": "2026-08-11",
+   "base": "14a26ca6be4d5d267ef7a11f2b205699be6fec03",
+   "head": "8bb5c2e9e36ab8fb09f0053786bc0f040775cc1e",
+   "commits": 1,
+   "src": 14,
+   "subsys": 5,
+   "hidden": 0,
+   "unmentioned": 10,
+   "hidden_files": [],
+   "subsystems": [
+    "api:api",
+    "api:java",
+    "api:scheduler",
+    "api:util",
+    "spotbugs-exclude.xml"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "TRUNK-6516",
+   "subject": "TRUNK-6516: Fix outbox/broker issues found in events/CDC sign-off (#6298)",
+   "date": "2026-07-14",
+   "base": "17c7d2c4111bc928fd3d7bb90f6d767903ef032a",
+   "head": "375abbe5b5f9a52df6ea4cce33fc3ecdfba16c77",
+   "commits": 2,
+   "src": 13,
+   "subsys": 5,
+   "hidden": 0,
+   "unmentioned": 1,
+   "hidden_files": [],
+   "subsystems": [
+    "api:aop",
+    "api:api",
+    "api:event",
+    "api:liquibase",
+    "api:resources"
+   ]
+  },
+  {
+   "repo": "openmrs-core",
+   "key": "84963803c7",
+   "subject": "Fix @since 2.9.x to 2.9.0",
+   "date": "2026-07-01",
+   "base": "a6ec6555bcd71f00d07a25d2f2e8f089c4842451",
+   "head": "84963803c794accceb19cf2236b859c747371336",
+   "commits": 1,
+   "src": 30,
+   "subsys": 4,
+   "hidden": 0,
+   "unmentioned": 15,
+   "hidden_files": [],
+   "subsystems": [
+    "api:api",
+    "api:event",
+    "api:scheduler",
+    "api:serialization"
+   ]
+  }
+ ]
+}

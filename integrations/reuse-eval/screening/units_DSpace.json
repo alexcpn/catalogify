@@ -1,0 +1,121 @@
+{
+ "repo": "DSpace",
+ "docs_chars": 187750,
+ "units": [
+  {
+   "repo": "DSpace",
+   "key": "PR#12473",
+   "subject": "Porting of missing CRIS Authorities for ROR organizations, OpenAIRE projects and ZBD",
+   "date": "2026-10-13",
+   "base": "23a737bd5e96f5330b7d6bc030032334da02fad7",
+   "head": "5f92230e22228888839c48470d7cad92bc984921",
+   "commits": 1,
+   "src": 48,
+   "subsys": 7,
+   "hidden": 19,
+   "unmentioned": 27,
+   "hidden_files": [
+    "dspace-api/src/main/java/org/dspace/authority/CrisConsumer.java",
+    "dspace-api/src/main/java/org/dspace/content/authority/service/ChoiceAuthorityService.java",
+    "dspace-api/src/main/java/org/dspace/content/authority/zdb/ZDBAuthorityValue.java",
+    "dspace-api/src/main/java/org/dspace/content/authority/zdb/ZDBSearchResult.java",
+    "dspace-api/src/main/java/org/dspace/content/authority/zdb/ZDBService.java",
+    "dspace-api/src/main/java/org/dspace/content/authority/zdb/ZDBServicesFactory.java",
+    "dspace-api/src/main/java/org/dspace/content/authority/zdb/ZDBServicesFactoryImpl.java",
+    "dspace-api/src/main/java/org/dspace/importer/external/openaire/service/OpenAireProjectImportMetadataSourceServiceImpl.java",
+    "dspace-api/src/main/java/org/dspace/importer/external/ror/service/RorImportMetadataSourceService.java",
+    "dspace-api/src/main/java/org/dspace/importer/external/ror/service/RorImportMetadataSourceServiceImpl.java",
+    "dspace-api/src/main/java/org/dspace/importer/external/ror/service/RorServicesFactory.java",
+    "dspace-api/src/main/java/org/dspace/importer/external/ror/service/RorServicesFactoryImpl.java",
+    "dspace-api/src/main/resources/spring/spring-dspace-addon-import-services.xml",
+    "dspace-server-webapp/src/main/java/org/dspace/app/rest/converter/VocabularyRestConverter.java",
+    "dspace/config/spring/api/cris-plugin.xml",
+    "dspace/config/spring/api/edititem-service.xml",
+    "dspace/config/spring/api/virtual-metadata.xml",
+    "dspace/config/spring/rest/cris-authority-metadatagenerator.xml",
+    "dspace/config/submission-forms.xml"
+   ],
+   "subsystems": [
+    "dspace-api:app",
+    "dspace-api:authority",
+    "dspace-api:content",
+    "dspace-api:importer",
+    "dspace-api:resources",
+    "dspace-server-webapp:app",
+    "dspace/config"
+   ]
+  },
+  {
+   "repo": "DSpace",
+   "key": "PR#11968",
+   "subject": "[DSpace-CRIS] Bulk Import from Excel File (Backend)",
+   "date": "2026-07-21",
+   "base": "5c1be1b3cbff394e1f0c8e99e8eb6b8cc5ab7fae",
+   "head": "655924cf3dd9ddeacde8a687e7865bca83d202ed",
+   "commits": 1,
+   "src": 41,
+   "subsys": 8,
+   "hidden": 4,
+   "unmentioned": 30,
+   "hidden_files": [
+    "dspace-api/src/main/java/org/dspace/app/util/DCInput.java",
+    "dspace-api/src/main/java/org/dspace/app/util/DCInputsReader.java",
+    "dspace-api/src/main/java/org/dspace/content/CollectionServiceImpl.java",
+    "dspace-api/src/main/java/org/dspace/content/service/CollectionService.java"
+   ],
+   "subsystems": [
+    "dspace-api:app",
+    "dspace-api:authorize",
+    "dspace-api:content",
+    "dspace-api:eperson",
+    "dspace-api:submit",
+    "dspace-api:util",
+    "dspace-api:xmlworkflow",
+    "dspace/config"
+   ]
+  },
+  {
+   "repo": "DSpace",
+   "key": "PR#11852",
+   "subject": "[DSpace-CRIS] Metadata extraction from PDF files via GROBID",
+   "date": "2026-09-17",
+   "base": "4888f7c1cb523895f6d452caef0c56df5a68b08b",
+   "head": "f9fe9434c24305e811d79da6b121b96b974c7731",
+   "commits": 1,
+   "src": 15,
+   "subsys": 6,
+   "hidden": 1,
+   "unmentioned": 10,
+   "hidden_files": [
+    "dspace-api/src/main/resources/spring/spring-dspace-addon-import-services.xml"
+   ],
+   "subsystems": [
+    "dspace-api:importer",
+    "dspace-api:resources",
+    "dspace-api:service",
+    "dspace-api:submit",
+    "dspace-server-webapp:app",
+    "dspace/config"
+   ]
+  },
+  {
+   "repo": "DSpace",
+   "key": "PR#13503",
+   "subject": "Patch `solr-core-management` script's `-d` parameter to provide extra validation",
+   "date": "2026-12-08",
+   "base": "815d10d90893de2beae7842f8f8023fa0e923ee4",
+   "head": "0c9618d793d454f314576dde14cfe0cfd86f2b04",
+   "commits": 1,
+   "src": 9,
+   "subsys": 3,
+   "hidden": 0,
+   "unmentioned": 2,
+   "hidden_files": [],
+   "subsystems": [
+    "dspace-api:app",
+    "dspace-api:scripts",
+    "dspace/config"
+   ]
+  }
+ ]
+}
