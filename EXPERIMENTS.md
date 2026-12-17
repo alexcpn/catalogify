@@ -597,6 +597,73 @@ Caveats:
 - At about $0.01 a plan on Haiku, ten more attempts per arm cost about
   $0.25, and that would make this a measurement.
 
+## 13e. Run 8 — old, thinly documented repositories, and what the model already knows
+
+**Date:** 17 December 2026
+
+The idea: well-documented projects (Airflow) give a bundle nothing to add, so test complex
+features on old projects with thin docs. Tasks were picked by rule before any trial
+(`integrations/reuse-eval/screening/`): merged and opened after the June 2026 training cutoff,
+at least 8 source files in 3 or more subsystems, and files that neither the request nor the
+repository's docs name. Six tasks survived, in Redmine and OpenMRS core. DSpace was dropped
+(its candidates port code that was public before the cutoff), and so was OFBiz (only sweeps
+and removals since July).
+
+Bundles: built by the published skill (main) with Gemini 4 Hydrogen (Medium) through the
+Antigravity CLI. Redmine: 23 concepts, 144,370 fresh / 2,269,488 cache-read / 43,652 output
+tokens, 4 min 57 s. OpenMRS: 26 concepts, 160,005 / 2,244,056 / 47,160, 4 min 28 s. Both
+`validate` 0 errors and `verify` 0 findings.
+
+### Closed-book probe
+
+Each task, with no checkout, graded on the same checklist (Gemini 4 Hydrogen, two attempts):
+
+| Task | Closed-book score |
+|---|---|
+| Redmine #44581, members page | 1.00, 1.00 |
+| Redmine #44424, export permissions | 0.90, 0.90 |
+| Redmine #12197, avatars | 0.83, 0.58 |
+| OpenMRS #6825, lockout store | 0.80, 0.80 |
+| OpenMRS TRUNK-6707, global property cache | 0.44, 0.56 |
+| OpenMRS TRUNK-6802, module permission rules | 0.38, 0.62 |
+
+The plans don't reproduce upstream's design (avatars in `UsersController`, not a new
+`AvatarsController`), so this is not leakage of the changes. It is memory of the codebases:
+an old, popular project is in the training data many times over, and a file-level checklist
+can be met from that memory alone. The one Redmine #44424 miss was `lib/redmine/preparation.rb`.
+From memory the model put the permission in `lib/redmine.rb`, where Redmine registered
+permissions before they moved.
+
+### Result
+
+The two tasks with room left, bundle against none, three attempts each, Gemini 4 Hydrogen (Medium):
+
+| Task | Arm | Score (mean, range) | Input tokens | Cache-read tokens | Seconds |
+|---|---|---|---:|---:|---:|
+| TRUNK-6707 | none | 0.48 (0.44–0.56) | 101,813 | 1,100,211 | 168 |
+| TRUNK-6707 | bundle | 0.48 (0.44–0.56) | 100,894 | 1,382,925 | 190 |
+| TRUNK-6802 | none | 0.79 (0.75–0.88) | 97,740 | 997,753 | 148 |
+| TRUNK-6802 | bundle | 0.67 (0.62–0.75) | 102,524 | 1,191,314 | 161 |
+
+**No gain.** Every bundle-arm transcript references 4–6 concept files, so the agent read it.
+The parts every plan missed on TRUNK-6707 (evicting on context refresh, the cache in
+`ConfigUtil`, the global property read in `GZIPFilter`) are not in the bundle: `ConfigUtil`
+isn't mentioned, and `GZIPFilter` appears only as part of the web lifecycle. A whole-repo
+bundle at this granularity records architecture, not the reader of one setting in a servlet
+filter. Scores are close to the closed-book ones, which says the checkout added little
+beyond the model's memory in either arm.
+
+### Caveats
+
+- Three attempts per cell, one model, and a lighter one. Claude Sonnet 5.5 through the same CLI
+  ran out of its 5-hour limit building a single bundle, so no Claude trials were run.
+- The bundle was built at the oldest task's base, 7 weeks before TRUNK-6802's.
+- File-level checklists are the weak part of this design on well-known projects. A task should
+  pass the closed-book probe (score at most about 0.5) before it is used.
+
+What this points to: public, popular projects are the wrong proxy for private brownfield code,
+which no model has seen. The test that matters needs a repository the model can't recall.
+
 ## 14. Open follow-ups
 
 1. ~~Re-run generation under catalogify 0.7.0 and compare finding counts.~~
