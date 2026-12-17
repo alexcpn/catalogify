@@ -312,9 +312,10 @@ def checkout(repo: str, base: str, dest: Path) -> None:
 
 
 def agy(prompt: str, cwd: Path, env: dict | None = None, timeout: int = 3600,
-        model: str | None = None) -> tuple[dict, float]:
+        model: str | None = None, conversation: str | None = None) -> tuple[dict, float]:
     t0 = time.monotonic()
-    proc = subprocess.run(["agy", "-p", prompt, "--model", model or MODEL, "--output-format", "json",
+    resume = ["--conversation", conversation] if conversation else []
+    proc = subprocess.run(["agy", *resume, "-p", prompt, "--model", model or MODEL, "--output-format", "json",
                            "--dangerously-skip-permissions"],
                           cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
     took = time.monotonic() - t0
@@ -354,6 +355,19 @@ def cmd_bundle(args: argparse.Namespace) -> None:
         subprocess.run(["catalogify", "install", "--scope", "project", "--agents", "agents"],
                        cwd=work, env=env, check=True, capture_output=True)
         res, took = agy(bundle_prompt(cfg["scope"]), work, env=env, model=BUNDLE_MODEL)
+        # In print mode a model may end its turn after announcing what it will write. A user would
+        # say "continue"; so does this, in the same conversation, at most three times.
+        continues, usage = 0, dict(res.get("usage") or {})
+        while (res.get("status") == "SUCCESS" and continues < 3
+               and not (work / "knowledge" / "index.md").is_file()):
+            continues += 1
+            res, more = agy("Continue: write the bundle now, then run catalogify validate and verify and fix "
+                            "what they report.", work, env=env, model=BUNDLE_MODEL,
+                            conversation=res.get("conversation_id"))
+            took += more
+            for k, v in (res.get("usage") or {}).items():
+                usage[k] = usage.get(k, 0) + v
+        res["usage"], res["continues"] = usage, continues
         res["wall_seconds"], res["model"] = took, BUNDLE_MODEL
         (out / "agy.json").write_text(json.dumps(res, indent=1))
         if res.get("status") != "SUCCESS" or not (work / "knowledge").is_dir():
