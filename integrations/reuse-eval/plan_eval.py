@@ -18,7 +18,8 @@ base and has no remote, so the upstream change can't be fetched with git.
   plan_eval.py trials [-n 5] [--tasks ...] [--arms ...] [--run STAMP]
   plan_eval.py summary [--run STAMP]
 
-Model: PLAN_EVAL_MODEL (default "Claude Sonnet 5.5 (High)").
+Trial model: PLAN_EVAL_MODEL (default "Claude Sonnet 5.5 (High)").
+Bundle model: PLAN_EVAL_BUNDLE_MODEL (default "Gemini 4 Hydrogen (Medium)").
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ RESULTS = HERE / "results" / "plan-eval"
 FIXTURES = HERE / "fixtures"
 CACHE = Path(os.environ.get("PLAN_EVAL_CACHE", "~/.cache/catalogify-plan-eval")).expanduser()
 MODEL = os.environ.get("PLAN_EVAL_MODEL", "Claude Sonnet 5.5 (High)")
+# The bundle is an artifact any agent can build; a lighter model keeps the Claude quota for trials.
+BUNDLE_MODEL = os.environ.get("PLAN_EVAL_BUNDLE_MODEL", "Gemini 4 Hydrogen (Medium)")
 ARMS = ("none", "bundle")
 
 REPOS = {
@@ -308,9 +311,10 @@ def checkout(repo: str, base: str, dest: Path) -> None:
     git("config", "user.email", "eval@example.invalid", cwd=dest)
 
 
-def agy(prompt: str, cwd: Path, env: dict | None = None, timeout: int = 3600) -> tuple[dict, float]:
+def agy(prompt: str, cwd: Path, env: dict | None = None, timeout: int = 3600,
+        model: str | None = None) -> tuple[dict, float]:
     t0 = time.monotonic()
-    proc = subprocess.run(["agy", "-p", prompt, "--model", MODEL, "--output-format", "json",
+    proc = subprocess.run(["agy", "-p", prompt, "--model", model or MODEL, "--output-format", "json",
                            "--dangerously-skip-permissions"],
                           cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
     took = time.monotonic() - t0
@@ -349,11 +353,11 @@ def cmd_bundle(args: argparse.Namespace) -> None:
         checkout(args.repo, cfg["bundle_base"], work)
         subprocess.run(["catalogify", "install", "--scope", "project", "--agents", "agents"],
                        cwd=work, env=env, check=True, capture_output=True)
-        res, took = agy(bundle_prompt(cfg["scope"]), work, env=env)
-        res["wall_seconds"] = took
+        res, took = agy(bundle_prompt(cfg["scope"]), work, env=env, model=BUNDLE_MODEL)
+        res["wall_seconds"], res["model"] = took, BUNDLE_MODEL
         (out / "agy.json").write_text(json.dumps(res, indent=1))
-        if not (work / "knowledge").is_dir():
-            sys.exit(f"no bundle produced; see {out / 'agy.json'}")
+        if res.get("status") != "SUCCESS" or not (work / "knowledge").is_dir():
+            sys.exit(f"no complete bundle ({res.get('status')}: {res.get('error', '')}); see {out / 'agy.json'}")
         for check in ("validate", "verify"):
             r = subprocess.run(["catalogify", check, "knowledge", "--json"], cwd=work, env=env,
                                capture_output=True, text=True)
